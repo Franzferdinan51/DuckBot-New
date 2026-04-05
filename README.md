@@ -1,17 +1,58 @@
-# duckbot_new
+# DuckBot New
 
-A new Flutter project.
+Native Android companion app for duck-cli
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Home** — Status dashboard with quick action buttons, system info (battery, network, storage)
+- **Tools** — Browse 40+ duck-cli tools by category (Android, Desktop, Web, Crypto, Grow, Memory, Agent, Cron, Skills, Workflow), search/filter
+- **Install** — Step-by-step Termux bootstrap UI with copy-to-clipboard, progress tracking, installation verification
+- **Connect** — Local/Remote/Tailscale connection manager, saved connections, auto-discovery of local duck-cli
+- **Chat** — Command interface to duck-cli runtime with quick action buttons
+- **Settings** — Telegram bot config, LM Studio connection, OpenClaw gateway, dark mode, notifications, about
 
-A few resources to get you started if this is your first Flutter project:
+## Installation
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### From APK (pre-built)
+Download `DuckBot-New.apk` from the releases section and install on your Android device.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Build from source
+```bash
+git clone https://github.com/Franzferdinan51/DuckBot-New.git
+cd DuckBot-New
+flutter pub get
+flutter build apk --debug
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
+```
+
+## Requirements
+
+- Android 6.0+ (API 23)
+- Termux (for native phone installation of duck-cli)
+- duck-cli running locally (127.0.0.1:18789) or remotely
+
+## Duck CLI Bootstrap (on phone)
+
+Once Termux is installed, run:
+```bash
+curl -sSL https://git.io/duck-termux | bash
+```
+
+Or manually:
+```bash
+pkg update && pkg install nodejs git
+git clone --depth=1 https://github.com/Franzferdinan51/duck-cli.git
+cd duck-cli && npm install && npm run build
+```
+
+## Tech Stack
+
+- Flutter 3.x / Dart
+- Material Design 3
+- Provider state management
+- HTTP client for duck-cli gateway communication
+
+## Related
+
+- duck-cli: https://github.com/Franzferdinan51/duck-cli
+- DuckBot-Go-Apple: https://github.com/Franzferdinan51/DuckBot-Go-Apple
